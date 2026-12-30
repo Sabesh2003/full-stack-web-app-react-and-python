@@ -1,0 +1,18 @@
+components:
+  - name: frontend
+    role: static
+    platform: nodejs
+    platformVersion: "24"
+    rootDirectory: client
+    output: dist
+    path: /
+
+  - name: backend
+    role: web
+    platform: python
+    platformVersion: "3.13"
+    rootDirectory: server
+    path: /api
+    run:
+      port: 8080
+      start: gunicorn --bind 0.0.0.0:8080 server:app
