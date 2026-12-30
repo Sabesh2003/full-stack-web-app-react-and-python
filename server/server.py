@@ -8,7 +8,13 @@ from app import create_app  # noqa: E402
 
 app = create_app()
 
+
 if __name__ == "__main__":
     debug = os.getenv("FLASK_DEBUG", "false").lower() == "true"
-    port = int(os.getenv("PORT", 5001))
-    app.run(debug=debug, port=port)
+    port = int(os.getenv("PORT", "8080"))
+
+    app.run(
+        host="0.0.0.0",
+        port=port,
+        debug=debug
+    )

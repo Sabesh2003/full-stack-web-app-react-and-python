@@ -16,3 +16,5 @@ components:
     run:
       port: 8080
       start: gunicorn --bind 0.0.0.0:8080 server:app
+      healthCheckPath: /api/health
+      healthCheckStatusCodes: [200]
